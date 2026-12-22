@@ -3,6 +3,18 @@ languageCode = 'en-us'
 title = 'Generative Storytelling Blog'
 theme = 'terminal'
 
+[outputFormats.reader]
+  mediaType = 'text/html'
+  baseName = 'read'
+  isHTML = true
+  notAlternative = true
+
+[[cascade]]
+  outputs = ['html', 'reader']
+  [cascade.target]
+    kind = 'page'
+    path = '/posts/**'
+
 [params]
   # dir name of your main content (default is `content/posts`).
   # the list of set content will show up on your index page (baseurl).

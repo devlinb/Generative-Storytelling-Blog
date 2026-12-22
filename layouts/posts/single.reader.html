@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="{{ .Site.Language.Lang }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ .Title | plainify }} · {{ .Site.Title }}</title>
+  <meta name="description" content="{{ .Description | default .Summary | plainify }}">
+  {{- with .OutputFormats.Get "html" }}
+    <link rel="canonical" href="{{ .Permalink }}">
+  {{- end }}
+  {{- if in (slice true "true") (.Param "noindex") }}
+    <meta name="robots" content="noindex">
+  {{- end }}
+  <link rel="stylesheet" href="{{ "reader.css" | relURL }}">
+</head>
+<body>
+  <nav aria-label="Blog">
+    <a href="{{ .Site.Home.RelPermalink }}">{{ .Site.Title }}</a>
+    {{- with .OutputFormats.Get "html" }}
+      <a href="{{ .RelPermalink }}">Original view</a>
+    {{- end }}
+  </nav>
+  <main>
+    <article>
+      <header>
+        <h1>{{ .Title | markdownify }}</h1>
+        <p class="byline">
+          {{- with .Params.Author }}
+            <span>By {{ . }}</span>
+          {{- end }}
+          {{- with .Date }}
+            <time datetime="{{ .Format "2006-01-02" }}">{{ .Format "January 2, 2006" }}</time>
+          {{- end }}
+        </p>
+      </header>
+      {{- if or .Params.cover (not (isset .Params "cover")) }}
+        {{ partial "cover.html" . }}
+      {{- end }}
+      {{- if (.Params.Toc | default .Site.Params.Toc) }}
+        <h2>{{ (.Params.TocTitle | default .Site.Params.TocTitle) | default "Table of Contents" }}</h2>
+        {{ .TableOfContents }}
+      {{- end }}
+      <div class="article-body">
+        {{ .Content -}}
+      </div>
+    </article>
+  </main>
+</body>
+</html>

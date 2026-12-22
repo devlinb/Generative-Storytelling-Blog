@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Subscriptions on the Microsoft Band · Generative Storytelling</title>
+  <meta name="description" content="This post is a direct continuation of https://meanderingthoughts.hashnode.dev/cooperative-multitasking-on-microsoft-band
+A State of Burnout
+State management is one of the most crucial tasks in software engineering. A large amount of what different so...">
+    <link rel="canonical" href="https://www.generativestorytelling.ai/blog/posts/subscriptions-on-the-microsoft-band/">
+  <link rel="stylesheet" href="/blog/reader.css">
+</head>
+<body>
+  <nav aria-label="Blog">
+    <a href="/blog/">Generative Storytelling</a>
+      <a href="/blog/posts/subscriptions-on-the-microsoft-band/">Original view</a>
+  </nav>
+  <main>
+    <article>
+      <header>
+        <h1>Subscriptions on the Microsoft Band</h1>
+        <p class="byline">
+            <span>By Devlin Bentley</span>
+            <time datetime="2024-10-22">October 22, 2024</time>
+        </p>
+      </header>
+        
+  <img src="/blog/posts/subscriptions-on-the-microsoft-band/cover.png"
+    class="post-cover"
+    alt="Subscriptions on the Microsoft Band"
+    title="Cover Image" />
+
+      <div class="article-body">
+        <p>This post is a direct continuation of <a href="/blog/posts/cooperative-multitasking-on-microsoft-band/">/blog/posts/cooperative-multitasking-on-microsoft-band/</a></p>
+<h1 id="a-state-of-burnout">A State of Burnout</h1>
+<p>State management is one of the most crucial tasks in software engineering. A large amount of what different software paradigms offer is different ways to manage state.</p>
+<p>Coming off of Joule (see <a href="/blog/posts/history-of-microsoft-joule-band-v0-part-1/">part 1</a> and <a href="/blog/posts/history-of-microsoft-joule-band-v0-part-2/">part 2</a> for more about Joule), the team had suffered through a nightmare of poor state management. Rather than an overarching design there was a single large “global datastore” that all values were written into. Code would read whatever was in the datastore and hope it was up to date. Needed to turn a sensor on and get some values? Manually turn it on by calling the driver, sleep for a bit, and then read some values. It was not scalable, it killed battery life, and it was an endless source of bugs.</p>
+<h1 id="typical-embedded-systems">Typical Embedded Systems</h1>
+<p>(Note to embedded engineers: I am simplifying by skipping explaining ISRs and IO Buffers and such)</p>
+<p>Traditional embedded systems use polling - the CPU reads from an IO line really rapidly, and data is copied into a global variable for other parts of the code to pick up. This is great for latency, poll at 1000hz poll and there is only a 1ms delay.</p>
+<p>But polling destroys battery life, 1000hz wakes the CPU every 1ms to read an IO line. It is also prone to data loss - copying a value to a global variable and hoping someone reads it before the value is updated again is not reliable. There is also the problem of knowing if the values are even being consumed, if no one needs the data, you are waking the CPU for no reason!</p>
+<h1 id="band-can-do-better">Band Can Do Better</h1>
+<p>Band was set to have a dozen sensors, with multiple modules needing access to the output of each sensor, and higher level code needing access to the processed values from those modules. For example, the accelerometer sends out raw values - the pedometer code computes steps taken, the golf module uses to calculate strokes, the sleep module uses to help determine sleep states - and the UI needs to display all these values with little to no latency. When none of those things are happening, the accelerometer doesn’t need to be on at all[1]!</p>
+<p><img src="/blog/posts/subscriptions-on-the-microsoft-band/image-d18f99516eb3.png" alt=""></p>
+<p>Manually going out and getting values was not going to cut it. Polling was not going to cut it. And because each sensor had multiple consumers, manually turning sensors on and off, was not going to scale. Joule had attempted a global state machine to control what sensors would be used in different “modes”, but Band would have a nearly uncountable number of different possible combinations of components and sensors turned on or off, manually toggling between states was not scalable at all.</p>
+<h2 id="the-initial-proposed-solution">The Initial Proposed Solution</h2>
+<p>I proposed to the team that subscriptions be the sole method of communication between components. No module would have publicly accessible fields, no getters would exist, every module would maintain a list of fields that could be subscribed to and a list of subscriber callbacks to update with new values.</p>
+<h2 id="fleshing-it-out">Fleshing It Out</h2>
+<h3 id="cascading-subscriptions-and-power-management">Cascading Subscriptions and Power Management</h3>
+<p>Subscriptions would cascade -</p>
+<ol>
+<li>
+<p>When a run was started, the Run Tile would subscribed to heartrate module.</p>
+</li>
+<li>
+<p>The heartrate module would then subscribe to the HRV sensor driver</p>
+</li>
+<li>
+<p>The HRV driver would power up the LEDs</p>
+</li>
+<li>
+<p>When a run was finished, the Run Tile would unsubscribe from heartrate, and if no other subscribers existed, the heartrate module would unsubscribe from the HRV sensor which would then <strong>turn off the LEDs</strong>.</p>
+</li>
+</ol>
+<p>The highest levels of the system are only concerned about what is happening one level below them. The Run Tile only knows it wants heartrate, it shouldn’t have to worry about global state or powering up LEDs.</p>
+<p>No active subscriptions caused a module to unsubscribe from all modules it depends on. This meant each module was responsible for only its own power state, be that CPU cycles spend on calculations or powering up/down a sensor.</p>
+<h3 id="passive-subscriptions">Passive Subscriptions</h3>
+<p>Sometimes a module wanted data from a sensor if the data was available, but it didn’t want to force turning a sensor on.</p>
+<p>Passive subscriptions were the solution to this. A passive subscription is an indicator to downstream modules to please pass data if available, but don’t turn on for me. For example, the log file had passive subscriptions to almost everything on Band. When the user went running with GPS the log file’s passive subscription automatically captured and logged GPS coordinates for uploading to the cloud later! (The Run Tile would publish “run started” and “run ended” events to the time series log, this let the cloud know which GPS coordinates in the log file were associated with a run.)</p>
+<p>Another example of this is the pedometer/distance module. During every day usage distance walked is calculated using steps taken and stride length. This is reasonably accurate, but not perfect. The distance module had a passive subscription to GPS, so when the user started a run, GPS would automatically be used to calculate distance instead. (It was also used to calibrate the stride length calculations to improve accuracy when GPS was off!)</p>
+<p><img src="/blog/posts/subscriptions-on-the-microsoft-band/image-787d7b0ede77.png" alt=""></p>
+<p><img src="/blog/posts/subscriptions-on-the-microsoft-band/image-e5737f95df9e.png" alt=""></p>
+<h3 id="last-known-value">Last Known Value</h3>
+<p>We also added the ability to request that the subscriber be called immediately called back with the last known published value. This was important to get factory test harness times down. Many sensors reported on a fixed interval, and it would take time if a test harness had to wait for that interval to pass before a sensor value was read out. Also it turns out this property is needed in general for correctness of a subscription system!</p>
+<h3 id="off-device-subscriptions">Off-Device Subscriptions</h3>
+<p>Nearly all subscriptions were also also pushed out over USB and Bluetooth. This allowed the test harness, desktops, and phones, to subscribe to Bands. Research scientists loved this! Band quickly became an in demand item for medical research projects all around the country. Real time streaming of skin temperature, GSR, heart rate, UV exposure, and more!</p>
+<p>We then took this a step further and came up with an addressing scheme for subscriptions that allowed subscriptions from code running in the cloud. It was possible to live stream your Band to a webpage! The WWE actually collaborated with us to stream real time training metrics from wrestlers in the gym!</p>
+<p>The never realized goal is that an ecosystem would pop up of gyms having live leaderboards, or coaches being able to watch clients vitals on phones or a tablet during a training session. (See: Orange Theory)</p>
+<h3 id="data-injection-and-black-boxes">Data Injection and Black Boxes</h3>
+<p>One really cool thing you can do with a pure subscription system is reroute a data source to come in over USB and feed test data into modules!</p>
+<p>Because each module in the system only gets data in and out through subscriptions, you can model them as pure functions that take data in and pump data out, although plenty of exceptions existed (e.g. passive subscriptions, sensors that changed their reporting frequency based on aggregate needs of the system).</p>
+</div>
+    </article>
+  </main>
+</body>
+</html>

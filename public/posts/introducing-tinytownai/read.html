@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Introducing TinyTown.ai and Locally Ran Narrative Simulation · Generative Storytelling</title>
+  <meta name="description" content="TinyTown.ai has launched, if you haven’t yet, check it out and vote on what the town’s hero will do next! TinyTown.ai represents a new way of simulating RPG towns, and it can be run on even modest local GPUs. In this post I’ll describe what TinyTown....">
+    <link rel="canonical" href="https://www.generativestorytelling.ai/blog/posts/introducing-tinytownai/">
+  <link rel="stylesheet" href="/blog/reader.css">
+</head>
+<body>
+  <nav aria-label="Blog">
+    <a href="/blog/">Generative Storytelling</a>
+      <a href="/blog/posts/introducing-tinytownai/">Original view</a>
+  </nav>
+  <main>
+    <article>
+      <header>
+        <h1>Introducing TinyTown.ai and Locally Ran Narrative Simulation</h1>
+        <p class="byline">
+            <span>By Devlin Bentley</span>
+            <time datetime="2024-12-04">December 4, 2024</time>
+        </p>
+      </header>
+        
+  <img src="/blog/posts/introducing-tinytownai/cover.png"
+    class="post-cover"
+    alt="Introducing TinyTown.ai and Locally Ran Narrative Simulation"
+    title="Cover Image" />
+
+      <div class="article-body">
+        <p><a href="https://www.tinytown.ai">TinyTown.ai</a> has launched, if you haven’t yet, check it out and vote on what the town’s hero will do next! TinyTown.ai represents a new way of simulating RPG towns, and it can be run on even modest local GPUs. In this post I’ll describe what <a href="https://www.tinytown.ai/">TinyTown.ai</a> is and how it works!</p>
+<h1 id="an-intro-to-tinytownai">An Intro to TinyTown.ai</h1>
+<p><a href="https://www.tinytown.ai/">TinyTown.ai</a> aims to solve the problem in RPG video games of “I just killed a dragon in front of the entire town, but no one said anything!” No matter how many heroics the player pulls off, only a handful of characters have preprogrammed responses about your accomplishments.</p>
+<p><a href="https://www.tinytown.ai/">TinyTown.ai</a> fixes this! Villages realistically react to everything that the hero does. If the hero brings back a large cache of armor, the blacksmith worries about his business, and if the hero slays a large group of monsters, the villagers are all impressed!</p>
+<p>A key to making this technology actually usable was scaling it down to run on LLMs that can run on consumer GPUs. To that extent, <a href="https://www.tinytown.ai/">TinyTown.ai</a> was built to work on even low parameter models. It targets 3B parameter models quantized to 8bit ints, and I believe that with proper pruning the models can be reduced to well under 2B parameters without sacrificing quality.</p>
+<h1 id="how-it-works">How It Works</h1>
+<p>Unlike other LLM based town simulations, <a href="https://www.tinytown.ai/">TinyTown.ai</a> uses a technique I call <em>narrative simulation</em>. Leaning into the strengths of LLMs, TinyTown.ai takes the players latest actions as input, and outputs a consistent narrative for the town. The actions and dialogue of NPCs naturally flows from this narrative structure. This means you can watch as NPCs organically decide to throw a party for the character, and when that happens they all know to head to the tavern at the right time. It also means that NPCs will come visit the hero when they are in town, or go and visit each other to have conversations that are appropriate to what has happened recently.</p>
+<p>This simulation technique does not have per-character RAG or history, and LLMs are not used to simulate an NPC’s inner world. Existing RPG game engines already have rich behavioral simulations in them and TinyTown.ai doesn’t aim to replace those existing systems. Instead <a href="https://www.tinytown.ai/">TinyTown.ai</a> is meant to be a small augmentation that adds a layer of depth to the world by removing one of the major immersion breaking pain points in modern games.</p>
+<p>That said, it is possible to provide additional behavior and personality data for each NPC, and you can see examples of this on <a href="https://www.tinytown.ai/">TinyTown.ai</a> right now.</p>
+<p>Some final notes:</p>
+<ul>
+<li>
+<p>The simulation timestep for <a href="https://www.tinytown.ai/">TinyTown.ai</a> is set to four hours, meaning four hours of events in the town are simulated at a time. This is fully configurable, and the system can be ran in response to player actions instead of being on a timer.</p>
+</li>
+<li>
+<p>There are still some bugs, especially around the front end in regards to rendering. I am not a games programmer, so please excuse my half hearted attempt at a 16-bit game engine!</p>
+</li>
+</ul>
+<h1 id="why-i-made-tinytownai">Why I Made TinyTown.ai</h1>
+<p>I first thought of TinyTown.ai around two years ago, and then the paper <a href="https://arxiv.org/abs/2304.03442">Generative Agents: Interactive Simulacra of Human Behavior</a> came out. When I read the paper and saw the implementation I was impressed, but I also felt that 80% of the results could be had for 20% of the (GPU) effort. Around June of 2024 I finally assembled my collection of loose ideas together and began working on <a href="https://www.tinytown.ai/">TinyTown.ai</a>. There is still more that can be done to expand the simulation w/o incurring too much additional overhead, and hey, maybe I’ll get to that! Right now though my efforts are around getting everything running on smaller and smaller models.</p>
+<p>If you want to talk more, feel free to get in touch. I can be reached on <a href="https://bsky.app/profile/thedevlinb.bsky.social">Bluesky</a>, <a href="https://x.com/TheDevlinB">X</a>, <a href="https://www.linkedin.com/in/devlin-bentley">LinkedIn</a> or email at devlin . bentley at gmail.com</p>
+</div>
+    </article>
+  </main>
+</body>
+</html>
