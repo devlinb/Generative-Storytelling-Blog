@@ -1,6 +1,6 @@
 :root {
-  color: #20201f;
-  background: #fdfcf8;
+  color: #302923;
+  background: #f4ecd8;
 }
 
 body {
@@ -22,12 +22,12 @@ body > nav,
 
 body > nav {
   padding-bottom: 0.75rem;
-  border-bottom: 1px solid #b6b4ac;
+  border-bottom: 1px solid #cfc2a8;
 }
 
 .byline {
   margin: 0.75rem 0 1.5rem;
-  color: #4d4b46;
+  color: #53493d;
 }
 
 h1,
@@ -51,17 +51,17 @@ h2 {
 }
 
 a {
-  color: #134c88;
+  color: #1b4b72;
   text-decoration: underline;
   text-underline-offset: 0.14em;
 }
 
 a:visited {
-  color: #633477;
+  color: #5d346b;
 }
 
 :focus-visible {
-  outline: 3px solid #134c88;
+  outline: 3px solid #1b4b72;
   outline-offset: 3px;
 }
 
@@ -82,18 +82,29 @@ figure {
 blockquote {
   margin-inline: 0;
   padding-inline-start: 1rem;
-  border-inline-start: 3px solid #b6b4ac;
+  border-inline-start: 3px solid #cfc2a8;
+  color: #463d33;
 }
 
 code {
   font-size: 0.9em;
+  background: #ebe1c9;
+  padding: 0.1em 0.3em;
+  border-radius: 3px;
 }
 
 pre {
   padding: 0.75rem 1rem;
-  border: 1px solid #b6b4ac;
+  background: #ebe1c9;
+  border: 1px solid #cfc2a8;
+  border-radius: 4px;
   overflow-x: auto;
   white-space: pre-wrap;
+}
+
+pre code {
+  background: none;
+  padding: 0;
 }
 
 table {
@@ -103,7 +114,7 @@ table {
 
 th,
 td {
-  border: 1px solid #b6b4ac;
+  border: 1px solid #cfc2a8;
   padding: 0.35rem 0.6rem;
   text-align: start;
 }
