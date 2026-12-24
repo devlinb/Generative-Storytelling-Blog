@@ -1,5 +1,5 @@
 baseURL = 'https://www.generativestorytelling.ai/blog/'
-languageCode = 'en-us'
+locale = 'en-us'
 title = 'Generative Storytelling Blog'
 theme = 'terminal'
 
@@ -81,7 +81,7 @@ theme = 'terminal'
 
 [languages]
   [languages.en]
-    languageName = "English"
+    label = "English"
     title = "Generative Storytelling"
 
     [languages.en.params]
