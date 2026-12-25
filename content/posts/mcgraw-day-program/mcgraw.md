@@ -31,7 +31,7 @@ That sounds fancy on the tin, but I was there, as a kid. All the adults around m
 
 The classroom was lovely. Bean bags. No desks. Fuck desks. God whoever purchased those beanbags was a genius, they allowed us to wiggle non-stop. The feeling of the room was soft and inviting. The west facing walls had windows; the door was on the south wall. The beanbags were in the northwest corner. In between the windows on the west wall were the rules of what we needed to accomplish to get through each step of the program. The program was structured as a level system - each level granted more permissions, a higher allowance, and higher expectations.
 
-There were only 5 or 6 of us in the classroom. Two teachers and a councilor. One teacher was named Vicky. I forget the other teacher's name. I never got along with the other teacher. The councilor's name was Martin.
+There were only 5 or 6 students in the classroom, two teachers and a counselor. One teacher was named Vicky. I forget the other teacher's name. I never got along with the other teacher. The councilor's name was Martin.
 
 There was a one way mirror for discrete viewing of the students. We all knew it was there, but the viewing room on the other side was primarily used for storage. If I recall correctly, some traditional school desks were stacked up haphazardly. 
 
