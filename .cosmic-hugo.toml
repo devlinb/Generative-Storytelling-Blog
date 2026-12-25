@@ -1,0 +1,16 @@
+# COSMIC Hugo publish workflow configuration.
+# Commit this file to share publish settings with collaborators,
+# or add `.cosmic-hugo.toml` to `.gitignore` to keep it local.
+
+mode = "git"
+run_hugo_build = false
+hugo_args = [
+    "--gc",
+    "--minify",
+]
+git_push_built_files = false
+git_remote = ""
+git_branch = ""
+deploy_target = ""
+command = ""
+command_args = []

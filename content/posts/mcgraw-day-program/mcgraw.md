@@ -25,25 +25,25 @@ This is a blog post about the final two years in one of the classrooms in one of
 
 Seattle Children's Home is a very old institution. Through many different programs, they have been helping children in Seattle since 1886 and to this day they continue their mission, albeit now as a division of Navos. The program of interest to this blog post was their McGraw Day School. It was run in cooperation with Seattle Public Schools, serving as a school of last resort for children with serious behavioral problems - the last step before being completely expelled from public school. They used what would now be called a "Collaborative Care Model" The McGraw Day School's treatment program had psychiatrists, mental health counselors, and teachers, all working together, every single day, to help kids learn the skills they needed to re-enter mainstream schools.
 
-That sounds fancy on the tin, but I was there, as a kid. I was there as a kid who promised himself that I would never forget what it was like to be a kid. All the adults around me had obviously forgotten, so I promised myself I wouldn't. Here is what I remember.
+That sounds fancy on the tin, but I was there, as a kid. All the adults around me had obviously forgotten what it was like to be a kid, so I promised myself I would remember. Here are some of those memories.
 
 # The Classroom
 
-The classroom was lovely. Bean bags. No desks. Fuck desks. God whoever purchased those beanbags was a genius, they allowed us to wiggle non-stop. The feeling of the room was soft and inviting. The west facing walls had windows; the door was on the south wall. The beanbags were in the northwest corner. In the middle of the west wall were the rules of what we needed to accomplish to get through each step of the program. The program was structured as a level system. Each level granted more permissions, a higher allowance, and higher expectations.
+The classroom was lovely. Bean bags. No desks. Fuck desks. God whoever purchased those beanbags was a genius, they allowed us to wiggle non-stop. The feeling of the room was soft and inviting. The west facing walls had windows; the door was on the south wall. The beanbags were in the northwest corner. In between the windows on the west wall were the rules of what we needed to accomplish to get through each step of the program. The program was structured as a level system - each level granted more permissions, a higher allowance, and higher expectations.
 
 There were only 5 or 6 of us in the classroom. Two teachers and a councilor. One teacher was named Vicky. I forget the other teacher's name. I never got along with the other teacher. The councilor's name was Martin.
 
-There was a one way mirror for discrete viewing of the students. We all knew it was there, and the viewing room on the other side was mostly used for storage. If I recall correctly, some traditional school desks were stored there.
+There was a one way mirror for discrete viewing of the students. We all knew it was there, but the viewing room on the other side was primarily used for storage. If I recall correctly, some traditional school desks were stacked up haphazardly. 
 
-There was another classroom next to ours. I never saw or heard anyone in it, but sometimes there was evidence of it being used, mostly computer screens that had been left on. I had very good hearing as a child and I could tell if a CRT was on in any nearby classroom.
+There was another classroom next to ours. I never saw or heard anyone in it, but there was evidence of it being used, mostly computer screens that had been left on. I had very good hearing as a child and I could tell if a CRT was on in any nearby classroom.
 
 # Why We Were There
 
-We had problems. All of us. Serious behavioral problems. Some of them were born (mine); some of them were from abuse (many of my classmates). One of the things that set me apart was that I came from a stable home. I had 2 working parents. Yes, one of them was a functioning alcoholic and the other suffered from her own complex set of personal challenges, but they loved me and they kept it together a lot better than many of the other parents I knew[^parents].
+We had problems. All of us. Serious behavioral problems. Some of them were born (mine); some of them were from abuse (many of my classmates). One of the things that set me apart was that I came from a stable home. I had 2 working parents. Yes, my father was a functioning alcoholic and my mom had her own issues and personal challenges, but they loved me and they kept it together a lot better than many of the other parents I knew[^parents].
 
-Most of the kids around me, no. A lifetime of abuse led to broken kids. 6 hours of intense therapy every day was meant to help. For some of the kids, after 6 hours of safety, they rode a bus to a house where they would get beaten on, or worse.
+Most of the kids around me, no. A lifetime of abuse led to broken kids. 6 hours of intense therapy every day was meant to help. Some of the kids, after 6 hours of safety, got sent back to a house where they would get beaten on, or worse.
 
-Related. Fuck every politician who has made cuts to DSHS. Martin would make visits to kids homes to check up on them. I would overhear him talking about what he saw. From DSHS's perspective, if there was a roof and food, that was enough, nothing could be done to rescue kids from horrible shitty places. DSHS was overworked, overburdened, no time, no resources. My friends suffered for the state's lack of fucks and ongoing cuts.
+Related - Fuck politicians who balance the state budget by screwing over kids by way of non-stop cuts to DSHS. Martin would make visits to kids homes to check up on them and I would overhear him talking about what he saw. From DSHS's perspective, if there was a roof and food, that was enough, nothing could be done to rescue kids from horrible shitty places. DSHS was overworked, overburdened, no time, no resources. My friends suffered from the state's lack of caring and ongoing cuts.
 
 # Why I Was There
 
